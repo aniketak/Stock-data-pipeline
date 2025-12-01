@@ -1,0 +1,73 @@
+:root{
+  --sidebar-bg: #071029;
+  --sidebar-accent: #0ea5e9;
+  --card-bg: #0f172a;
+  --muted: #94a3b8;
+  --main-bg: #0b1220;
+}
+
+body.app-root{
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #071029 0%, #051024 100%);
+  color: #e6eef8;
+}
+
+.main-area{
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content-area{
+  padding: 28px;
+}
+
+/* Sidebar collapsed by default; expands on hover or when .open present */
+.sidebar{
+  width: 72px;
+  background: linear-gradient(180deg,var(--sidebar-bg), #021226);
+  transition: width 220ms ease;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  gap: 12px;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.6);
+}
+
+.sidebar:hover, .sidebar.open{
+  width: 260px;
+}
+
+.sidebar .brand{
+  display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px
+}
+.sidebar .brand .logo{
+  width:40px;height:40px;border-radius:8px;background:var(--sidebar-accent)
+}
+.sidebar .menu{width:100%;margin-top:12px;padding:8px 6px}
+.sidebar .menu .item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;margin-bottom:6px;cursor:pointer}
+.sidebar .menu .item:hover{background:rgba(255,255,255,0.03)}
+.sidebar .menu .item .icon{width:28px;height:28px;flex:0 0 28px}
+.sidebar .menu .item .label{opacity:0;transition:opacity 160ms ease}
+.sidebar:hover .menu .item .label, .sidebar.open .menu .item .label{opacity:1}
+
+.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid rgba(255,255,255,0.03);background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent)}
+.topbar .left{display:flex;gap:18px;align-items:center}
+.topbar .right{display:flex;gap:12px;align-items:center}
+.btn-innov{background:linear-gradient(90deg,#06b6d4,#7c3aed);border:none;padding:8px 12px;border-radius:999px;color:#071029;font-weight:600;cursor:pointer}
+.profile-btn{width:40px;height:40px;border-radius:999px;background:#0ea5e9;display:flex;align-items:center;justify-content:center;color:#021024}
+
+.cards{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.card{background:linear-gradient(180deg,#07172a33,#07172a99);border-radius:10px;padding:18px;width:320px;box-shadow:0 6px 18px rgba(0,0,0,0.5);transition:transform 260ms ease}
+.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+
+/* carousel style small */
+.carousel{display:flex;gap:12px;overflow:hidden}
